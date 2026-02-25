@@ -1,0 +1,18 @@
+[project]
+name = "NutsFlicks"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "fastapi>=0.129.0",
+    "fastapi-users[sqlalchemy]>=15.0.4",
+    "fuzzywuzzy>=0.18.0",
+    "imagekitio>=5.2.0",
+    "jinja2>=3.1.6",
+    "mysql-connector-python>=9.6.0",
+    "python-dotenv>=1.2.1",
+    "starlette>=0.52.1",
+    "uvicorn[standard]>=0.41.0",
+]
