@@ -5,8 +5,8 @@ from fastapi.templating import Jinja2Templates
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 import os
-
+from backend.app import app
 
 if __name__ == "__main__":
-    
-    uvicorn.run(app="backend.app:app",host="0.0.0.0",port=8000,reload=True)
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000, reload=True)
