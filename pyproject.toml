@@ -9,6 +9,7 @@ dependencies = [
     "fastapi>=0.129.0",
     "fastapi-users[sqlalchemy]>=15.0.4",
     "fuzzywuzzy>=0.18.0",
+    "gunicorn>=25.1.0",
     "imagekitio>=5.2.0",
     "jinja2>=3.1.6",
     "mysql-connector-python>=9.6.0",

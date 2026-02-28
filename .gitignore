@@ -7,6 +7,7 @@ wheels/
 *.egg-info
 app/db.py
 .env
-
+backend/db.py
+main.py
 # Virtual environments
 .venv

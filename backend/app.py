@@ -6,13 +6,15 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 import os,uuid
 from fastapi.responses import JSONResponse
-
+from fastapi.responses import HTMLResponse
 
 app = FastAPI()
-templates= Jinja2Templates(directory='frontend/templates')
-games=[]
-
+#@app.get("/", response_class=HTMLResponse)
+#async def root():
+#    return "<h1>NutsFlicks is running!</h1>"
 frontend_dir = "frontend"
+
+games=[]
 
 @app.post("/start_game/{movie_id}")
 def start_game(response: Response,movie_id: int):

@@ -1,0 +1,11 @@
+[0;1;32m●[0m nutsflicks.service - NutsFlicks Gunicorn service
+     Loaded: loaded (]8;;file://nutsflicks/etc/systemd/system/nutsflicks.service/etc/systemd/system/nutsflicks.service]8;;; [0;1;38;5;185mdisabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;32mactive (running)[0m since Thu 2026-02-26 16:50:35 UTC; 36ms ago
+   Main PID: 3789 (gunicorn)
+      Tasks: 1 (limit: 18684)
+     Memory: 3.8M (peak: 3.8M)
+        CPU: 27ms
+     CGroup: /system.slice/nutsflicks.service
+             └─[0;38;5;245m3789 /root/NutsFlicks/.venv/bin/python3 /root/NutsFlicks/.venv/bin/gunicorn -k uvicorn.workers.UvicornWorker main:app --workers 10 --bind 127.0.0.1:8000 --timeout 60[0m
+
+Feb 26 16:50:35 nutsflicks systemd[1]: Started nutsflicks.service - NutsFlicks Gunicorn service.
