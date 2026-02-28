@@ -4,6 +4,12 @@ const getMovieButton = document.querySelector(".getMovieButton");
 let playAgainButton
 let homeButton
 
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        document.body.style.visibility = "visible";
+    }, 100);
+});
+
 window.addEventListener("DOMContentLoaded", async () => {
     const response = await fetch("/current_game");
     const data = await response.json();
