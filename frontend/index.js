@@ -453,6 +453,10 @@ async function loadGameFromState(sessionId,reloaded=false,correct=null){
             i=0
             //console.log("RELOADED")
         }
+        const urls = actorImages.map(item => item[1]);
+
+        const imagePromises = await urls.map(url => loadImage(url));
+        const images = await Promise.all(imagePromises);
         for (i; i < game.current_round+1; i++) {
             const outerWrapper = document.createElement("div");
             outerWrapper.style.margin = "5px";
@@ -470,7 +474,7 @@ async function loadGameFromState(sessionId,reloaded=false,correct=null){
 
             }
 
-            const imgEl = await loadImage(url);
+            const imgEl = images[i]
 
             innerWrapper.appendChild(imgEl);
             outerWrapper.appendChild(innerWrapper);
