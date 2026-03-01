@@ -76,8 +76,10 @@ def load_game(session_id):
 def current_game(request: Request):
     session_id = request.cookies.get("session_index")
     current = db.check_active(session_id)
+    
     if current==False:
         return None
+    
     return session_id
 
 def load_movies():

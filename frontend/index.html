@@ -8,13 +8,10 @@
     <link rel="stylesheet" href="style.css?v=123">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Betania+Patmos+In+GDL&family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Betania+Patmos+In+GDL&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Special+Elite&display=swap" rel="stylesheet">
 
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Betania+Patmos+In+GDL&family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+ 
 </head>
 
 <body>
@@ -45,11 +42,12 @@
 
 
     
-    <div id="start-page" >
+    <div class="page" id="start-page" >
         <button class="getMovieButton">Start the Game</button>
     </div>
 
-    <div id="game-page">
+    <div class="page"id="game-page" >
+        <p id="animated-warn-txt"></p>
         <div id="actor-images"></div>
         <div id="answer-input-div">
             <input type="text" id="answer-input" placeholder="Type your guess here..." autocomplete="off"></input>
@@ -58,8 +56,22 @@
 
     </div>
 
-    <div id="end-page">
-        
+    <div class="page" id="end-page" >
+        <h1 id="result-text"></h1>
+
+        <div id="game-info-result">
+            <img id="poster-image" alt="">
+                <div id="movie-info-container">
+                    <h2 id="movie-name-result"></h2>
+                    <h2 id="movie-year-result"></h2>
+                    <div id="actor-image-results"></div>
+                    <div id="end-screen-buttons">
+                    <button class="end-screen-btn home-btn">Home</button>
+                    <button class="end-screen-btn play-again-btn">Play Again</button>
+                    </div>
+                </div>
+        </div>
+
     </div>
 
     <script src="/index.js"></script>
