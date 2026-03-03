@@ -494,7 +494,7 @@ async function loadGameFromState(sessionId,reloaded=false,correct=null){
     try {
 
         // const actorImages = await selectActorImages(game.movie_id)
-        // const unknownUrl = return404Image()
+        const unknownUrl = return404Image()
         // let urls = actorImages.map(item => item[1]);
 
         // const imagePromises = await urls.map(url => loadImage(url));
@@ -518,16 +518,13 @@ async function loadGameFromState(sessionId,reloaded=false,correct=null){
             innerWrapper.style.opacity = "0";
             innerWrapper.style.transform = "translateX(-50px) rotateZ(-90deg)";
             innerWrapper.style.animation = "slideInTwirl3D 1s ease-out forwards";
-            let url;
-            // if(!actorImages[i] || actorImages[i][1]===''){
-            //     url = unknownUrl;
 
-            // }else{
-            //     url = actorImages[i][1];
+            let imgEl = images[i]
 
-            // }
+            if(!images[i] || images[i]===''){
+                imgEl = loadImage[unknownUrl];
 
-            const imgEl = images[i]
+            }
 
             innerWrapper.appendChild(imgEl);
             outerWrapper.appendChild(innerWrapper);
