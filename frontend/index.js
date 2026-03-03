@@ -518,13 +518,16 @@ async function loadGameFromState(sessionId,reloaded=false,correct=null){
             innerWrapper.style.opacity = "0";
             innerWrapper.style.transform = "translateX(-50px) rotateZ(-90deg)";
             innerWrapper.style.animation = "slideInTwirl3D 1s ease-out forwards";
-
-            let imgEl = images[i]
-
+            let imgEl
             if(!images[i] || images[i]===''){
                 imgEl = loadImage[unknownUrl];
 
+            }else{
+                imgEl = images[i]
+
             }
+
+
 
             innerWrapper.appendChild(imgEl);
             outerWrapper.appendChild(innerWrapper);
