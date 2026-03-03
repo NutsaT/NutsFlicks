@@ -166,8 +166,10 @@ async function setUpLoadGameScreen(movie_id,poster_url){
         loadingPage.classList.add('visible');
         const actorImages = await selectActorImages(movie_id);
         console.log(actorImages)
+        
         const urls = actorImages.map(item => item[1]);
         let imagePromises = urls.map(url => loadImage(url));
+
         imagePromises.forEach((element, index) => {
             if (element === null) {
                 imagePromises[index]= loadImage[return404Image()];
@@ -413,15 +415,12 @@ async function selectMovie() {
 async function selectActorImages(movieId){
     try {
         const selectedActorList = await fetch(`/api/actor_imgs/${movieId}`);
-        //console.log(movieId)
         const actorImages = await selectedActorList.json();
         console.log(actorImages);
-        //console.log("Actors:",actorImages)
         return actorImages
-        // const movie = await selectedMovieResponse.json();
 
     } catch (error) {
-        console.error("Error fetching movies:", error);
+        console.error("Error fetching actors:", error);
         return null;
     }
 
@@ -441,7 +440,8 @@ function loadImage(url) {
             const img = new Image();
             img.src = url;
             img.onload = () => resolve(img);   // resolve when loaded
-            img.onerror = () => reject(url);   // reject if failed
+            img.onerror = () => null   // reject if failed
+            img.src = return404Image();
         });
 }catch (error) {
         console.error("Error fetching images:", error);
