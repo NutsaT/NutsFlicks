@@ -167,14 +167,15 @@ async function setUpLoadGameScreen(movie_id,poster_url){
         const actorImages = await selectActorImages(movie_id);
         console.log(actorImages)
         const urls = actorImages.map(item => item[1]);
-        const imagePromises = urls.map(url => loadImage(url));
-        let images = await Promise.all(imagePromises);
-        console.log("imges:",images );
-        images.forEach((element, index) => {
+        let imagePromises = urls.map(url => loadImage(url));
+        imagePromises.forEach((element, index) => {
             if (element === null) {
-                images[index]= loadImage[return404Image()];
+                imagePromises[index]= loadImage[return404Image()];
             }
         });
+        let images = await Promise.all(imagePromises);
+        console.log("imges:",images )
+
         //console.log(poster_url);
         const posterImage = await loadImage(poster_url);
         posterCache[movie_id] = posterImage;
@@ -478,7 +479,9 @@ async function loadGameFromState(sessionId,reloaded=false,correct=null){
     }else{
         images = await setUpLoadGameScreen(game.movie_id,game.poster)
         imageCache[game.movie_id]= images;
+
         console.log('image not found')
+
     }
     
     const animatedWarn = document.getElementById("animated-warn-txt");
