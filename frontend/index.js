@@ -428,20 +428,27 @@ async function selectActorImages(movieId){
 }
 
 
+
 function loadImage(url) {
-    if (url ==='' || url ===null || !url){
-        url = return404Image()
-        console.log(url)
-        console.log("RETURNED 404 IMAGE.")
-    };
-    return new Promise((resolve, reject) => {
-        //console.log(url);
-        const img = new Image();
-        img.src = url;
-        img.onload = () => resolve(img);   // resolve when loaded
-        img.onerror = () => reject(url);   // reject if failed
-    });
-    
+    try{
+        if (url ==='' || url ===null || !url){
+            url = return404Image()
+            console.log(url)
+            console.log("RETURNED 404 IMAGE.")
+        };  
+        return new Promise((resolve, reject) => {
+            //console.log(url);
+            const img = new Image();
+            img.src = url;
+            img.onload = () => resolve(img);   // resolve when loaded
+            img.onerror = () => reject(url);   // reject if failed
+        });
+}catch (error) {
+        console.error("Error fetching images:", error);
+        loadImage(return404Image());
+        return;
+
+    }
 }
 
 
