@@ -4,7 +4,7 @@ from . import utils
 from fastapi.templating import Jinja2Templates
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-import os,uuid
+import os,uuid,random
 from fastapi.responses import JSONResponse
 from fastapi.responses import HTMLResponse
 
@@ -16,29 +16,16 @@ frontend_dir = "frontend"
 
 games=[]
 
-@app.post("/start_game/{movie_id}")
-def start_game(response: Response,movie_id: int):
+@app.post("/start_game")
+def start_game(response: Response):
     try:
         session_id = str(uuid.uuid4())
-        
         movies = load_movies()
-        movie = next((m for m in movies if m['movie_id'] == movie_id), None)
+        movie = random.choice(movies)
         if not movie:
+            start_game()
             raise HTTPException(status_code=404, detail="Movie not found")
-        
         db.create_session(session_id,movie)
-        # games.append({
-        #     "session_id": session_id,
-        #     "movie_id": movie["movie_id"],
-        #     "movie_name": movie["movie_name"],
-        #     "movie_year": movie["release_year"],
-        #     "poster": movie["poster_url"],
-        #     "animated": is_animated,
-        #     "round": 0,
-        #     "correct": False,
-        #     "actors": imgs
-        # })
-
         response.set_cookie(key="session_index", value=session_id)
         print("message", "Game started")
 

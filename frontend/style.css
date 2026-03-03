@@ -471,7 +471,8 @@ header{
 } */
 
 .getMovieButton{
-
+  opacity: 1;
+  pointer-events: auto;
   width:300px;
   height:100px;
   font-size: 40px;
@@ -492,7 +493,11 @@ header{
   z-index: 1;
 
 }
+.getMovieButton.invisible{
+  visibility: hidden;
 
+
+}
 
 .getMovieButton:hover{
   box-shadow: 10px 0px 30px rgba(0, 0, 0, 0.513);
@@ -729,6 +734,10 @@ header{
   text-shadow: 4px 5px #0000009b;
 
 }
+#movie-name-result{
+  height: auto;
+  width: auto;
+}
 
 #poster-image{
 
@@ -910,3 +919,82 @@ header{
   opacity: 1;
   pointer-events: auto;
 }
+
+#loading-text{
+  text-align: center;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  font-size: 50px;
+  font-family: "Special Elite", system-ui;;
+  color: rgba(255,255,255,0.7);
+}
+
+
+.lds-ellipsis,
+.lds-ellipsis div {
+  box-sizing: border-box;
+}
+.lds-ellipsis {
+  display: inline-block;
+  position: fixed;
+  width: 80px;
+  height: 80px;
+  color: rgba(255,255,255,0.7);
+    top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+}
+.lds-ellipsis div {
+  position: absolute;
+  top: 33.33333px;
+  width: 13.33333px;
+  height: 13.33333px;
+  border-radius: 50%;
+  background: currentColor;
+  animation-timing-function: cubic-bezier(0, 1, 1, 0);
+}
+.lds-ellipsis div:nth-child(1) {
+  left: 8px;
+  animation: lds-ellipsis1 0.6s infinite;
+}
+.lds-ellipsis div:nth-child(2) {
+  left: 8px;
+  animation: lds-ellipsis2 0.6s infinite;
+}
+.lds-ellipsis div:nth-child(3) {
+  left: 32px;
+  animation: lds-ellipsis2 0.6s infinite;
+}
+.lds-ellipsis div:nth-child(4) {
+  left: 56px;
+  animation: lds-ellipsis3 0.6s infinite;
+}
+@keyframes lds-ellipsis1 {
+  0% {
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes lds-ellipsis3 {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0);
+  }
+}
+@keyframes lds-ellipsis2 {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(24px, 0);
+  }
+}
+

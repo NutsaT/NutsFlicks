@@ -11,3 +11,4 @@ backend/db.py
 main.py
 # Virtual environments
 .venv
+todo

@@ -1,9 +1,10 @@
 console.log("JS running...");
 // is it syncing?
 const getMovieButton = document.querySelector(".getMovieButton");
-let playAgainButton
+let playAgainButton = document.querySelector(".play-again-btn");
 let homeButton
-
+let imageCache = {};
+let posterCache={};
 window.addEventListener("load", () => {
     setTimeout(() => {
         document.body.style.visibility = "visible";
@@ -20,6 +21,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 
     const game = await response1.json();
     //console.log("IS THERE STILL DATA?",data,game)
+    console.log("DATA:",data,game)
 
     if (data===null){
         showStartScreen();
@@ -32,15 +34,19 @@ window.addEventListener("DOMContentLoaded", async () => {
     }
     
     else{
-    //console.log("DATA:",data)
+    await setUpLoadGameScreen(game.movie_id,game.poster);
     await loadGameFromState(data,true);
     }
 });
 
 document.getElementById("answer-input").addEventListener("keydown", async (event) => {
+    if (document.getElementById("game-page").classList.contains("visible")==false){
+        return
+    }
     if (event.key === "Enter") {
+        event.preventDefault();
         const value = event.target.value.trim();
-        //console.log("User pressed Enter:", value);
+        console.log("User pressed Enter:", value);
         await submitGuess(value);
         event.target.value = "";
     }
@@ -48,6 +54,7 @@ document.getElementById("answer-input").addEventListener("keydown", async (event
 
 getMovieButton.addEventListener("click", async () => {
     //console.log("Button Has Been Clicked!");
+    getMovieButton.classList.add("invisible");
     const title= document.querySelector(".nutsflicks-title");
     title.classList.remove('animate');
     void title.offsetWidth; // force reflow
@@ -62,8 +69,10 @@ getMovieButton.addEventListener("click", async () => {
 
 
 
-async function playAgainCallback(){
-    //console.log("Button Has Been Clicked!");
+async function playAgainCallback(event){
+    event.preventDefault();
+    event.target.blur();
+    console.log("Button Play Again Has Been Clicked!");
     const response = await fetch("/current_game");
     const data = await response.json();
 
@@ -73,16 +82,21 @@ async function playAgainCallback(){
     await fetch(`/end_game/${game.session_id}`, { method: "POST" })
 
     const movie = await selectMovie();
+
     if (!movie) return;
     const movieId = movie.movie_id;
     history.pushState({ movieId }, "", `/movie/${movieId}`);
+
+
 };
 
 
-async function homeButtonCallback(){
+async function homeButtonCallback(event){
+    event.preventDefault();
+    event.target.blur();
     //console.log("Button Has Been Clicked!");
     const title = document.querySelector(".nutsflicks-title");
-
+    getMovieButton.classList.remove("invisible");
     if (!title) {
         console.warn("Title element not found!");
         return;
@@ -118,16 +132,6 @@ async function showStartScreen() {
     const title=document.querySelector(".nutsflicks-title")
     title.style.marginTop="150px"
     setUpStartScreenHtml()
-//     document.getElementById("start-page").style.display = "flex";
-
-//     document.getElementById("game-page").innerHTML =`
-//         <div id="actor-images"></div>
-//         `;
-//     const answerInput= document.getElementById("answer-input-div")
-//     if(answerInput.style.display==="flex "){
-//         answerInput.innerHTML =``
-//     }
-// } 
 
 }
 function hideAllPages(){
@@ -152,21 +156,35 @@ function setUpWinningScreenHtml(){
     document.getElementById("end-page").classList.add("visible");
 }
 
-function setUpLoadGameScreen(){
-    hideAllPages();
-    document.getElementById("game-page").classList.add("visible");
-    document.getElementById("guess-status-handler").textContent = "";
+async function setUpLoadGameScreen(movie_id,poster_url){
+    try{
+        if (imageCache[movie_id]) {
+            return imageCache[movie_id];
+        }
+        hideAllPages();
+        const loadingPage = document.getElementById('loading-page');
+        loadingPage.classList.add('visible');
+        const actorImages = await selectActorImages(movie_id);
+        console.log(actorImages)
+        const urls = actorImages.map(item => item[1]);
+        const imagePromises = urls.map(url => loadImage(url));
+        const images = await Promise.all(imagePromises);
+        //console.log(poster_url);
+        const posterImage = await loadImage(poster_url);
+        posterCache[movie_id] = posterImage;
 
+        imageCache[movie_id] = images;
+        console.log(urls,images,movie_id)
+        hideAllPages();
+
+        document.getElementById("game-page").classList.add("visible");
+        document.getElementById("guess-status-handler").textContent = "";
+        return images;
+} catch (error) {
+        console.error("Error fetching movies:", error);
+        return null;
+    }
 }
-// function setUpLoadGameScreen(){
-
-//     document.getElementById("end-page").style.display="none";
-//     document.getElementById("start-page").style.display = "none";
-//     document.getElementById("game-page").style.display = "flex";
-//     document.getElementById("guess-status-handler").style.display="flex";
-//     document.getElementById("guess-status-handler").textContent = "";
-// }
-
 
 
 async function showWinningScreen(session_id){
@@ -212,14 +230,26 @@ async function showWinningScreen(session_id){
 
     }
     //console.log("GAME CORRWCT:",game.correct)
+    let posterImage
+    if (posterCache[game.movie_id]){
+        posterImage = posterCache[game.movie_id];
+        console.log("image found")
+    }else{
+        console.log("image not found")
+
+        posterImage = await loadImage(game.poster);
+        posterCache[game.movie_id];
+    }  
+
 
 
     result.textContent =resultText;
 
     setTimeout(async() => {
         
-        document.getElementById('poster-image').src = game.poster;
-       // document.getElementById('movie-name-result').textContent = game.movie_name.toUpperCase();
+
+
+        document.getElementById('poster-image').src = posterImage.src;
         document.getElementById('movie-year-result').textContent = game.movie_year;
         document.getElementById('game-info-result').classList.add('animate')
         document.getElementById('poster-image').classList.add('animate')
@@ -299,6 +329,11 @@ async function showWinningScreen(session_id){
         container.innerHTML=``;
         const movieName=game.movie_name
         const minLength = Math.round(movieName.length -3);	
+        if (movieName.length >=23){
+            container.style.height="90px";
+        }else{
+            container.style.height='auto';
+        }
 
         let complited =false
         function typeWriter(complited) {
@@ -356,15 +391,11 @@ async function showWinningScreen(session_id){
 
 async function selectMovie() {
     try {
-        const response = await fetch("/api/movies");
-        const movies = await response.json();
-        const maxMovies = movies.length;
-
-        if (maxMovies === 0) return null;
-
-        const movieIndex = Math.floor(Math.random() * maxMovies); // 0-indexed
-        const fetchSessionId= await fetch(`/start_game/${movieIndex}`, { method: "POST" })
+        const fetchSessionId= await fetch(`/start_game`, { method: "POST" })
         const sessionId = await fetchSessionId.json();
+        const gameData = await fetch(`/load_game/${sessionId}`);
+        let game = await gameData.json();
+        await setUpLoadGameScreen(game.movie_id,game.poster);
         await loadGameFromState(sessionId);
     } catch (error) {
         console.error("Error fetching movies:", error);
@@ -377,9 +408,11 @@ async function selectActorImages(movieId){
         const selectedActorList = await fetch(`/api/actor_imgs/${movieId}`);
         //console.log(movieId)
         const actorImages = await selectedActorList.json();
+        console.log(actorImages);
         //console.log("Actors:",actorImages)
         return actorImages
         // const movie = await selectedMovieResponse.json();
+
     } catch (error) {
         console.error("Error fetching movies:", error);
         return null;
@@ -389,7 +422,13 @@ async function selectActorImages(movieId){
 
 
 function loadImage(url) {
+    if (url ==='' || url ===null || !url){
+        url = return404Image()
+        console.log(url)
+        console.log("RETURNED 404 IMAGE.")
+    };
     return new Promise((resolve, reject) => {
+        //console.log(url);
         const img = new Image();
         img.src = url;
         img.onload = () => resolve(img);   // resolve when loaded
@@ -417,16 +456,27 @@ function return404Image(){
 
 
 async function loadGameFromState(sessionId,reloaded=false,correct=null){
-    setUpLoadGameScreen();
+
+
     // document.getElementById("answer-input-div").style.display = "flex";
     // document.getElementById("answer-input-div").innerHTML =`<input type="text" id="answer-input" placeholder="Type your guess here..." autocomplete="off">`;
     //console.log("SESSION STATE:",sessionId)
     const gameData = await fetch(`/load_game/${sessionId}`);
-    const game = await gameData.json();
-    // game.movie_id = 9;
-    // game.animated=true;
-    //console.log("GAME:",game)
+    let game = await gameData.json();
+    let images
+    //const images = await setUpLoadGameScreen(game.movie_id,game.poster);
+    if (imageCache[game.movie_id]){
+        images=imageCache[game.movie_id];
+        console.log('image found',images)
+
+    }else{
+        images = await setUpLoadGameScreen(game.movie_id,game.poster)
+        imageCache[game.movie_id]= images;
+        console.log('image not found')
+    }
+    
     const animatedWarn = document.getElementById("animated-warn-txt");
+
 
     if (Boolean(game.animated)){
         if(reloaded || game.current_round===0 ){      
@@ -435,16 +485,20 @@ async function loadGameFromState(sessionId,reloaded=false,correct=null){
             animatedWarn.textContent = "⚠️ WARNING: THE SELECTED FILM IS ANIMATED";}
 
     }else{
-        animatedWarn.classList.remove("visible");
         animatedWarn.textContent="";
+        animatedWarn.classList.remove("visible");
         document.getElementById("game-page").style.paddingTop="15px"
 
     }
 
     try {
 
-        const actorImages = await selectActorImages(game.movie_id)
-        const unknownUrl = return404Image()
+        // const actorImages = await selectActorImages(game.movie_id)
+        // const unknownUrl = return404Image()
+        // let urls = actorImages.map(item => item[1]);
+
+        // const imagePromises = await urls.map(url => loadImage(url));
+        // const images = await Promise.all(imagePromises);
 
         const imgContainer = document.getElementById("actor-images");
         //console.log("what do we have here",actorImages)
@@ -453,10 +507,9 @@ async function loadGameFromState(sessionId,reloaded=false,correct=null){
             i=0
             //console.log("RELOADED")
         }
-        const urls = actorImages.map(item => item[1]);
 
-        const imagePromises = await urls.map(url => loadImage(url));
-        const images = await Promise.all(imagePromises);
+
+
         for (i; i < game.current_round+1; i++) {
             const outerWrapper = document.createElement("div");
             outerWrapper.style.margin = "5px";
@@ -466,13 +519,13 @@ async function loadGameFromState(sessionId,reloaded=false,correct=null){
             innerWrapper.style.transform = "translateX(-50px) rotateZ(-90deg)";
             innerWrapper.style.animation = "slideInTwirl3D 1s ease-out forwards";
             let url;
-            if(!actorImages[i] || actorImages[i][1]===''){
-                url = unknownUrl;
+            // if(!actorImages[i] || actorImages[i][1]===''){
+            //     url = unknownUrl;
 
-            }else{
-                url = actorImages[i][1];
+            // }else{
+            //     url = actorImages[i][1];
 
-            }
+            // }
 
             const imgEl = images[i]
 
@@ -570,6 +623,7 @@ async function submitGuess(guess) {
         //await fetch(`/end_game/${game.session_id}`, { method: "POST" })
         await showWinningScreen(game.session_id)
     }else{
+        await setUpLoadGameScreen(game.movie_id,game.poster);
         await loadGameFromState(game.session_id,false,false)
 
     }
