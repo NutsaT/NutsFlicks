@@ -168,7 +168,13 @@ async function setUpLoadGameScreen(movie_id,poster_url){
         console.log(actorImages)
         const urls = actorImages.map(item => item[1]);
         const imagePromises = urls.map(url => loadImage(url));
-        const images = await Promise.all(imagePromises);
+        let images = await Promise.all(imagePromises);
+        console.log("imges:",images );
+        images.forEach((element, index) => {
+            if (element === null) {
+                images[index]= loadImage[return404Image()];
+            }
+        });
         //console.log(poster_url);
         const posterImage = await loadImage(poster_url);
         posterCache[movie_id] = posterImage;
@@ -518,14 +524,14 @@ async function loadGameFromState(sessionId,reloaded=false,correct=null){
             innerWrapper.style.opacity = "0";
             innerWrapper.style.transform = "translateX(-50px) rotateZ(-90deg)";
             innerWrapper.style.animation = "slideInTwirl3D 1s ease-out forwards";
-            let imgEl
-            if(!images[i] || images[i]===''){
-                imgEl = loadImage[unknownUrl];
+            let imgEl = images[i]
 
-            }else{
-                imgEl = images[i]
+            // if(!images[i] || images[i]===''){
+            //     imgEl = loadImage[unknownUrl];
 
-            }
+            // }else{
+
+            // }
 
 
 
