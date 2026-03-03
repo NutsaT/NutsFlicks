@@ -441,7 +441,7 @@ function loadImage(url) {
             img.src = url;
             img.onload = () => resolve(img);   // resolve when loaded
             img.onerror = () => null   // reject if failed
-            img.src = return404Image();
+            // img.src = return404Image();
         });
 }catch (error) {
         console.error("Error fetching images:", error);
