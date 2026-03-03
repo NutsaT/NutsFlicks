@@ -21,7 +21,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 
     const game = await response1.json();
     //console.log("IS THERE STILL DATA?",data,game)
-    console.log("DATA:",data,game)
+    //console.log("DATA:",data,game)
 
     if (data===null){
         showStartScreen();
@@ -165,25 +165,20 @@ async function setUpLoadGameScreen(movie_id,poster_url){
         const loadingPage = document.getElementById('loading-page');
         loadingPage.classList.add('visible');
         const actorImages = await selectActorImages(movie_id);
-        console.log(actorImages)
+        //console.log(actorImages)
         
         const urls = actorImages.map(item => item[1]);
-        let imagePromises = urls.map(url => loadImage(url));
+        const imagePromises = urls.map(url => loadImage(url));
 
-        imagePromises.forEach((element, index) => {
-            if (element === null) {
-                imagePromises[index]= loadImage[return404Image()];
-            }
-        });
-        let images = await Promise.all(imagePromises);
-        console.log("imges:",images )
+        const images = await Promise.all(imagePromises);
+        //console.log("imges:",images )
 
         //console.log(poster_url);
         const posterImage = await loadImage(poster_url);
         posterCache[movie_id] = posterImage;
 
         imageCache[movie_id] = images;
-        console.log(urls,images,movie_id)
+        //console.log(urls,images,movie_id)
         hideAllPages();
 
         document.getElementById("game-page").classList.add("visible");
@@ -440,13 +435,11 @@ function loadImage(url) {
             const img = new Image();
             img.src = url;
             img.onload = () => resolve(img);   // resolve when loaded
-            img.onerror = () => null   // reject if failed
-            // img.src = return404Image();
+            img.onerror = () => img.src = return404Image();   // reject if failed
         });
 }catch (error) {
         console.error("Error fetching images:", error);
-        loadImage(return404Image());
-        return;
+        return null;
 
     }
 }
@@ -510,7 +503,6 @@ async function loadGameFromState(sessionId,reloaded=false,correct=null){
     try {
 
         // const actorImages = await selectActorImages(game.movie_id)
-        const unknownUrl = return404Image()
         // let urls = actorImages.map(item => item[1]);
 
         // const imagePromises = await urls.map(url => loadImage(url));
@@ -535,14 +527,6 @@ async function loadGameFromState(sessionId,reloaded=false,correct=null){
             innerWrapper.style.transform = "translateX(-50px) rotateZ(-90deg)";
             innerWrapper.style.animation = "slideInTwirl3D 1s ease-out forwards";
             let imgEl = images[i]
-
-            // if(!images[i] || images[i]===''){
-            //     imgEl = loadImage[unknownUrl];
-
-            // }else{
-
-            // }
-
 
 
             innerWrapper.appendChild(imgEl);
