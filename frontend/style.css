@@ -23,6 +23,7 @@
     /* display: flex; */
     flex-direction: column;
     align-items: center;  
+    gap: 10px;
     
 
 }
@@ -470,11 +471,11 @@ header{
 
 } */
 
-.getMovieButton{
+.buttons{
   opacity: 1;
   pointer-events: auto;
   width:300px;
-  height:100px;
+  height:90px;
   font-size: 40px;
   border-width: 0px;
   border-radius: 10px;
@@ -488,18 +489,17 @@ header{
  */
 
   background-color: transparent;
-  animation: end-button-animation 1s ease-in-out,pulse 1s;
-  animation-delay: 0.5s;
+
   z-index: 1;
 
 }
-.getMovieButton.invisible{
+.buttons.invisible{
   visibility: hidden;
 
 
 }
 
-.getMovieButton:hover{
+.buttons:hover{
   box-shadow: 10px 0px 30px rgba(0, 0, 0, 0.513);
   transition: box-shadow 0.3s ease-in,color 0.3s ease-in,text-shadow 0.3s ease-in,background-color 0.5s ease-in;
   color:rgba(255, 255, 255, 0.854);
@@ -509,16 +509,21 @@ header{
 
 }
 
-.getMovieButton:active{
+.buttons:active{
   color:rgb(255, 255, 255);
   transition:background-color 0.1s ease-in;
-    background-color: transparent;
+  background-color: transparent;
 
   text-shadow: none;
 
 }
 
 
+.getMovieButton{
+  font-size: 50px;
+  animation: end-button-animation 1s ease-in-out,pulse 1s;
+  animation-delay: 0.5s;
+}
 /* #game-page img:nth-child(1) { animation-delay: 0s; }
 #game-page img:nth-child(2) { animation-delay: 0.2s; }
 #game-page img:nth-child(3) { animation-delay: 0.4s; }
@@ -998,3 +1003,139 @@ header{
   }
 }
 
+
+
+.registration-section{
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+.registration-section h2{
+  color: rgba(255, 255, 255, 0.623);
+  font-size: 50px;
+}
+
+.registration-form{
+  font-family: "Special Elite", system-ui;
+  padding-top: 70px;
+  gap: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* justify-content: center; */
+  /* background-color: rgba(0, 0, 0, 0.341); */
+  background-color: transparent;
+  height:100vh;
+  width:1000px;
+  border-radius: 20px;
+  /* box-shadow: 10px 0px 30px rgba(0, 0, 0, 0.513); */
+
+  /* width: 100px; */
+
+}
+.registration-input{
+    all: unset;
+    width: 500px;
+    height:80px;
+    border-radius: 10px;
+    border-width: 10px;
+    font-size: 25px;
+    /* background-color: rgba(255, 255, 255, 0.545); */
+    text-align: left;
+    padding-left: 30px;
+    /* color: rgb(255, 255, 255); */
+    z-index: 2;
+    box-shadow: 5px 0px 5px rgba(0, 0, 0, 0.513);
+    color:rgba(255, 255, 255, 0.854);
+  /* text-shadow: 4px 3px #000000b8; */
+    background-color: rgba(13, 1, 29, 0.359);
+
+
+}
+
+.registration-input::placeholder { /* Standard syntax */
+    color: rgba(255, 255, 255, 0.771);
+    transition: opacity 0.5s ease;
+
+
+}
+
+.registration-input:hover{
+
+  transition: box-shadow 0.3s ease-in,color 0.3s ease-in,text-shadow 0.3s ease-in,background-color 0.5s ease-in;
+    background-color: transparent;
+
+    box-shadow: 10px 0px 30px rgba(0, 0, 0, 0.513);
+  box-shadow: none;
+
+}
+
+.registration-input:active{
+  color:rgb(255, 255, 255);
+  transition:background-color 0.1s ease-in;
+  background-color: rgba(0, 0, 0, 0.195);
+  text-shadow: none;
+
+}
+
+.registration-input:focus{
+  color:rgb(255, 255, 255);
+  transition:background-color 0.5s ease-in;
+  background-color: rgba(0, 0, 0, 0.512);
+  text-shadow: none;
+
+}
+
+.registration-input:focus::placeholder {
+    transition: opacity 0.2s ease-out;
+    opacity: 0;
+}
+
+.register-button{
+  margin-top: 15px;
+  font-size: 30px;
+  height: 70px;
+  width: 200px;
+}
+
+.username-input.animate-wrong{
+  animation: shakeX 0.5s;
+  background-color: rgba(147, 0, 0, 0.202);
+}
+
+.email-input.animate-wrong{
+  animation: shakeX 0.5s;
+  background-color: rgba(147, 0, 0, 0.202);
+}
+
+
+
+.password-input.animate-wrong{
+  animation: shakeX 0.5s;
+  background-color: rgba(147, 0, 0, 0.202);
+}
+
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active{
+    -webkit-text-fill-color: #ffffff;
+    /* background-color: rgba(0, 0, 0, 0.512); */
+
+    transition: background-color 5000s ease-in-out 0s;
+
+}
+
+.registration-form p{
+  color:rgba(255, 255, 255, 0.776);
+    text-shadow: 2px 2px #000000;
+
+  /* width: 50%;
+  text-align: right; */
+  font-size: 20px;
+  animation: fadeInUp 0.5s;
+  /* margin-top: 20px; */
+}

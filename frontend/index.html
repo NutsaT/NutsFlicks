@@ -43,8 +43,25 @@
 
     
     <div class="page" id="start-page" >
-        <button class="getMovieButton">Start the Game</button>
+        <button class="buttons getMovieButton">Play</button>
+        <button class="buttons login-button" id="loginButton">Sign In</button>
+
+
     </div>
+
+    <section class="registration-section page" id="registration-section">
+        <!-- <h2>Register</h2> -->
+        <form class="registration-form" id="registrationForm" action="/register" method="post" >
+            <!-- <img src="/static/username.png" class="registration-icon"> -->
+            <input class="registration-input username-input" id="usernameField" type="text" placeholder="👤  Username" name="username">
+            <input class="registration-input email-input" type="text" placeholder="📧  Email" name="email">
+            <input class="registration-input password-input" type="password" placeholder="🔑  Password" name="password">
+            <button type="submit" value="submit" class="buttons register-button">Register</button>
+
+        </form>
+    </section>
+
+    
     <div class="page" id="loading-page" >
         <p id="loading-text"></p>
         <div class="lds-ellipsis"><div></div><div></div><div></div><div></div></div>

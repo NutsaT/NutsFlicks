@@ -2,6 +2,12 @@ console.log("JS running...");
 // is it syncing?
 const getMovieButton = document.querySelector(".getMovieButton");
 let playAgainButton = document.querySelector(".play-again-btn");
+const loginButton = document.querySelector(".login-button");
+const registrationForm = document.getElementById("registrationForm");
+const usernameInput = document.querySelector(".username-input");
+const emailInput = document.querySelector(".email-input");
+const passwordInput = document.querySelector(".password-input");
+
 let homeButton
 let imageCache = {};
 let posterCache={};
@@ -11,8 +17,214 @@ window.addEventListener("load", () => {
     }, 100);
 });
 
+usernameInput.addEventListener('input', async function (e) {
+    validateUsername(e.target.value);
 
- 
+    async function validateUsername(value) {
+        const constraint = /^[a-zA-Z0-9_]{4,15}$/;
+        const errorText = document.createElement('p');
+        errorText.classList="errorText errorTextUsername";
+        const response = await fetch(`/register/username/${value}`);
+        const userExists = await response.json();
+
+        console.log(usernameInput,userExists);
+        if (!constraint.test(value)) {
+            usernameInput.style.backgroundColor="rgba(147, 0, 0, 0.202)";
+            errorText.textContent="Please enter a valid username."
+            if(!document.querySelector(".errorTextUsername")){
+                document.querySelector(".email-input").before(errorText);
+            }
+
+
+        }
+        else if(userExists){
+
+            usernameInput.style.backgroundColor="rgba(147, 0, 0, 0.202)";
+            errorText.textContent="Username already exists."
+            if(!document.querySelector(".errorTextUsername")){
+                document.querySelector(".email-input").before(errorText);
+            }
+        }
+        
+        else {
+            usernameInput.style.backgroundColor="rgba(0, 0, 0, 0.195)";
+            console.log("kkkkkk")
+            if(document.querySelector(".errorTextUsername")){
+
+            document.querySelector(".errorTextUsername").remove()
+            // usernameError.textContent = '';
+            // usernameInput.setAttribute('aria-invalid', 'false');
+            }
+        }
+    }
+});
+
+emailInput.addEventListener('input', async function (e){
+    validateEmail(e.target.value);
+
+    async function validateEmail(value) {
+        const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        const errorText = document.createElement('p');
+        errorText.classList="errorText errorTextEmail";
+        const response = await fetch(`/register/email/${value}`);
+        const userExists = await response.json();
+
+        if (!emailPattern.test(value)) {
+            emailInput.style.backgroundColor="rgba(147, 0, 0, 0.202)";
+            errorText.textContent="Please enter a valid email (name@example.com)"
+            if(!document.querySelector(".errorTextEmail")){
+                document.querySelector(".password-input").before(errorText);
+            }else{
+                document.querySelector(".errorTextEmail").remove()
+                document.querySelector(".password-input").before(errorText);
+            }
+
+
+        } else if(userExists){
+            emailInput.style.backgroundColor="rgba(147, 0, 0, 0.202)";
+            errorText.textContent="Email address already exists. Try to login instead.";
+            console.log("ERROR ETXT UPPDATED")
+            if(!document.querySelector(".errorTextEmail")){
+                document.querySelector(".password-input").before(errorText);
+            }else{
+                document.querySelector(".errorTextEmail").remove()
+                document.querySelector(".password-input").before(errorText);
+
+            }
+        }
+        
+        else {
+            emailInput.style.backgroundColor="rgba(0, 0, 0, 0.195)";
+            console.log("kkkkkk")
+            if(document.querySelector(".errorTextEmail")){
+                document.querySelector(".errorTextEmail").remove()
+
+            }
+        }
+    }
+});
+
+passwordInput.addEventListener('input', function (e){
+    validateEmail(e.target.value);
+
+    function validateEmail(value) {
+        const passwordPattern = /^(?=.*[a-zA-Z])(?=.*\d).{6,20}$/;
+        //const passwordPattern = /^(?=.*\d)/;
+        const errorText = document.createElement('p');
+        errorText.classList="errorText errorTextPassword";
+
+        if (!passwordPattern.test(value)) {
+            passwordInput.style.backgroundColor="rgba(147, 0, 0, 0.202)";
+            errorText.textContent="Password should contain at least 6 characters, at least one letter and one digit"
+            if(!document.querySelector(".errorTextPassword")){
+                document.querySelector(".register-button").before(errorText);
+            }
+
+
+        } else {
+            passwordInput.style.backgroundColor="rgba(0, 0, 0, 0.195)";
+            console.log("kkkkkk")
+            if(document.querySelector(".errorTextPassword")){
+                document.querySelector(".errorTextPassword").remove()
+
+            }
+        }
+    }
+});
+
+registrationForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    if (document.getElementById('errorText')){
+    document.getElementById('errorText').remove();};
+
+    const usernameField = document.querySelector(".username-input");
+    const emailField = document.querySelector(".email-input"); 
+    const passwordField = document.querySelector(".password-input"); 
+
+    usernameField.classList.remove('animate-wrong');
+    emailField.classList.remove('animate-wrong');
+    passwordField.classList.remove('animate-wrong');
+
+    void usernameField.offsetWidth;
+    void emailField.offsetWidth;
+    void passwordField.offsetWidth;
+    const formData = new FormData(event.target);
+
+    // You can convert this to a plain JavaScript object for easier use
+    const dataObject = Object.fromEntries(formData.entries());
+    console.log(dataObject);
+
+
+    // const constraint = /^[a-zA-Z0-9_]{4,15}$/;
+    // const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    // const passwordPattern = /^(?=.*[a-zA-Z])(?=.*\d).{6,20}$/;
+
+    const username= dataObject.username;
+    const email = dataObject.email;
+    const password=dataObject.password;
+    let allowUserIn = true
+    const errorText = document.createElement('p');
+    errorText.id="errorText";
+    const response = await fetch("/register", {
+        method: "POST",
+        body: formData,
+    });    
+    const data = await response.json();
+
+    console.log("DATAL",response);
+    if (!response.ok) {
+        console.log("DETAIL",data.detail);
+    };
+
+    console.log(dataObject.username);
+
+    const invalidReasons = data.detail.split(' ');
+    for (const reason of invalidReasons){
+        console.log(reason)
+        if (reason==="username"){
+            console.log("WRONG")
+            usernameField.classList.add('animate-wrong');
+            allowUserIn = false
+            errorText.textContent = 'Please fill out all the fields';
+
+        };
+        if (reason==="email"){
+            emailField.classList.add('animate-wrong');
+            allowUserIn = false
+
+        };
+        if (reason==="password"){
+            passwordField.classList.add('animate-wrong');
+            allowUserIn = false
+
+        };
+
+    }
+    // if (!constraint.test(username)){
+    //     console.log("WRONG")
+    //     usernameField.classList.add('animate-wrong');
+    //     allowUserIn = false
+    //     errorText.textContent = 'Please fill out all the fields';
+
+    // };
+    // if (email==null || email=='' || !emailPattern.test(email)){
+    //     emailField.classList.add('animate-wrong');
+    //     allowUserIn = false
+
+    // };
+    // if (password==null || password=='' || !passwordPattern.test(password)){
+    //     passwordField.classList.add('animate-wrong');
+    //     allowUserIn = false
+
+    // };
+    // if(allowUserIn){
+    // }
+    document.querySelector(".register-button").before(errorText);
+
+});
+
 window.addEventListener("DOMContentLoaded", async () => {
     const response = await fetch("/current_game");
     const data = await response.json();
@@ -68,6 +280,16 @@ getMovieButton.addEventListener("click", async () => {
 });
 
 
+loginButton.addEventListener("click", async () => {
+    setUpRegistrationHtml();
+        const title= document.querySelector(".nutsflicks-title");
+    title.classList.remove('animate');
+    void title.offsetWidth; // force reflow
+    title.style.animationDirection = 'normal';
+    title.classList.add('animate');
+});
+
+
 
 async function playAgainCallback(event){
     event.preventDefault();
@@ -117,10 +339,6 @@ async function homeButtonCallback(event){
 
 
     await showStartScreen()
-    //const movie = await selectMovie();
-    // if (!movie) return;
-    // const movieId = movie.movie_id;
-    // history.pushState({ movieId }, "", `/movie/${movieId}`);
 
 
 
@@ -146,9 +364,18 @@ function setUpStartScreenHtml(){
     document.getElementById("start-page").classList.add("visible");
 }
 
+function setUpRegistrationHtml(){
+    hideAllPages();
+    document.getElementById("registration-section").classList.add("visible");
+}
+
 function setUpWinningScreenHtml(){
 
     hideAllPages();
+    document.getElementById('animated-warn-txt').textContent="";
+    document.getElementById('animated-warn-txt').classList.remove("visible");
+    document.getElementById("game-page").style.paddingTop="15px"
+
     document.getElementById("poster-image").src="";
     document.getElementById('movie-name-result').textContent="";
     document.getElementById('movie-year-result').textContent="";

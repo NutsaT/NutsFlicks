@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException,Request, Response
+from fastapi import FastAPI, HTTPException,Request, Response,Form
 from . import db
 from . import utils
 from fastapi.templating import Jinja2Templates
@@ -7,12 +7,15 @@ from fastapi.staticfiles import StaticFiles
 import os,uuid,random
 from fastapi.responses import JSONResponse
 from fastapi.responses import HTMLResponse
-
+from typing import Annotated
+import argon2, re
+ph = argon2.PasswordHasher()
 app = FastAPI()
 #@app.get("/", response_class=HTMLResponse)
 #async def root():
 #    return "<h1>NutsFlicks is running!</h1>"
 frontend_dir = "frontend"
+app.mount("/static", StaticFiles(directory="resources"), name="static")
 
 games=[]
 
@@ -22,6 +25,18 @@ def start_game(response: Response):
         session_id = str(uuid.uuid4())
         movies = load_movies()
         movie = random.choice(movies)
+    #     movie=  {
+    # "movie_id": 46,
+    # "movie_file": None,
+    # "idx": 1222064,
+    # "movie_name": "River of Blood",
+    # "timestamp": None,
+    # "weight": 0,
+    # "genre": "Horror, Thriller",
+    # "release_year": 2024,
+    # "summary": "Four kayakers take the wrong river into a jungle inhabited by a tribe of merciless cannibals.",
+    # "poster_url": "https://image.tmdb.org/t/p/w500/7lkm4eAvHy1uCs48GEwMxgwNdgd.jpg"
+    #     }
         if not movie:
             start_game()
             raise HTTPException(status_code=404, detail="Movie not found")
@@ -32,6 +47,8 @@ def start_game(response: Response):
         return session_id
     except Exception as e:
         print("ERRROORRR",e)
+
+
 
 
 @app.post("/round_up/{guess}")
@@ -51,6 +68,71 @@ def end_game(request: Request,session_id):
     #game = next((s for s in games if s['session_id'] == session_id), None)
     #games.remove(game)
     return
+
+username_re = re.compile(r'^[a-zA-Z0-9_]{4,15}$')
+email_re = re.compile(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')
+password_re = re.compile(r'^(?=.*[a-zA-Z])(?=.*\d).{6,20}$')
+
+
+@app.post("/register")
+def register(
+    username: str = Form(default=""), 
+    email: str = Form(default=""), 
+    password: str = Form(default="")
+):
+    hashed_psw = ph.hash(password)
+    register_user=True
+    detail_txt = ''
+
+    user_exists_username= db.authenticate_registration_username(username)
+    user_exists_email=db.authenticate_registration_email(email)
+
+    if not username_re.match(username):
+        register_user=False
+        detail_txt+=' username'
+    if not email_re.match(email):
+        register_user=False
+        detail_txt+=' email'
+    if not password_re.match(password):
+        register_user=False
+        detail_txt+=' password'
+    
+    if not register_user:
+        raise HTTPException(status_code=400, detail=detail_txt)
+
+    if user_exists_username:
+        register_user=False
+        raise HTTPException(status_code=400, detail="username exists")
+    if user_exists_email:
+        register_user=False
+        raise HTTPException(status_code=400, detail="email exists")
+    
+
+
+    if register_user:
+        db.register_user(username,email,hashed_psw)
+
+
+
+    # try:
+    #     ph.verify(hashed_psw,stored_psw)
+    #     print("CORRECT")
+    # except:
+    #     print("INCORRECT")
+    print(username,email,password)
+    
+
+@app.get("/register/username/{username}")
+def authenticate_username(username:str):
+    return db.authenticate_registration_username(username)
+
+
+@app.get("/register/email/{email}")
+def authenticate_email(email:str):
+    return db.authenticate_registration_email(email)
+
+
+
 
 
 @app.get("/load_game/{session_id}")
