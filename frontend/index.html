@@ -35,7 +35,10 @@
 
         </div>
     </div>
+
+
     <header>
+        <img id="home-icon-button"class="buttons" src="/static/home_icon.png" alt="" >
         <h1 class="nutsflicks-title">NutsFlicks</h1>
     </header>
 
@@ -44,22 +47,32 @@
     
     <div class="page" id="start-page" >
         <button class="buttons getMovieButton">Play</button>
-        <button class="buttons login-button" id="loginButton">Sign In</button>
+        <button class="buttons sign-in-button" id="signInButton">Sign In</button>
+        <button class="buttons sign-up-button" id="signUpButton">Sign Up</button>
 
 
     </div>
 
-    <section class="registration-section page" id="registration-section">
-        <!-- <h2>Register</h2> -->
+    <div class="page" id="registration-section">
         <form class="registration-form" id="registrationForm" action="/register" method="post" >
-            <!-- <img src="/static/username.png" class="registration-icon"> -->
             <input class="registration-input username-input" id="usernameField" type="text" placeholder="👤  Username" name="username">
             <input class="registration-input email-input" type="text" placeholder="📧  Email" name="email">
             <input class="registration-input password-input" type="password" placeholder="🔑  Password" name="password">
             <button type="submit" value="submit" class="buttons register-button">Register</button>
 
         </form>
-    </section>
+    </div>
+
+    
+    <div class="page" id="login-section">
+        <form class="login-form" id="loginForm" action="/login" method="post" >
+            <input class="login-input username-input" id="usernameField" type="text" placeholder="👤  Username / Email" name="username">
+            <!-- <input class="login-input email-input" type="text" placeholder="📧  Email" name="email"> -->
+            <input class="login-input password-input" type="password" placeholder="🔑  Password" name="password">
+            <button type="submit" value="submit" class="buttons login-button">Sign In</button>
+
+        </form>
+    </div>
 
     
     <div class="page" id="loading-page" >

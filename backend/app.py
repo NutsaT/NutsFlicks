@@ -119,7 +119,6 @@ def register(
     #     print("CORRECT")
     # except:
     #     print("INCORRECT")
-    print(username,email,password)
     
 
 @app.get("/register/username/{username}")
@@ -132,6 +131,22 @@ def authenticate_email(email:str):
     return db.authenticate_registration_email(email)
 
 
+@app.post("/login")
+def login(
+    username: str = Form(default=""), 
+    password: str = Form(default="")
+):
+    print(username)
+    # hashed_psw = ph.hash(password)
+    stored_psw= db.return_password(username)
+    try:
+        ph.verify(stored_psw,password)
+        print("CORRECT")
+        return True
+    except:
+        print("INCORRECT")
+        return False
+    
 
 
 
@@ -202,3 +217,17 @@ def serve_movie_page(movie_id: int):
     index_path = os.path.join("frontend", "index.html")
     return FileResponse(index_path)
 
+stored_psw = ph.hash("asd123")
+
+
+# def test(password):
+#     hash=
+#     try:
+#         ph.verify(,stored_psw)
+#         print("CORRECT")
+#         return True
+#     except:
+#         print("INCORRECT")
+#         return False
+    
+# print(test("asd123"))

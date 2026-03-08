@@ -2,11 +2,14 @@ console.log("JS running...");
 // is it syncing?
 const getMovieButton = document.querySelector(".getMovieButton");
 let playAgainButton = document.querySelector(".play-again-btn");
-const loginButton = document.querySelector(".login-button");
+const signUpButton = document.querySelector(".sign-up-button");
+const signInButton = document.querySelector(".sign-in-button");
 const registrationForm = document.getElementById("registrationForm");
 const usernameInput = document.querySelector(".username-input");
 const emailInput = document.querySelector(".email-input");
 const passwordInput = document.querySelector(".password-input");
+const homeIconButton =  document.getElementById("home-icon-button");
+const loginForm = document.getElementById("loginForm");
 
 let homeButton
 let imageCache = {};
@@ -16,6 +19,44 @@ window.addEventListener("load", () => {
         document.body.style.visibility = "visible";
     }, 100);
 });
+
+
+homeIconButton.addEventListener('click', async function(event){
+    document.getElementById("actor-images").innerHTML=``;
+    event.preventDefault();
+    event.target.blur();
+    //console.log("Button Has Been Clicked!");
+    const title = document.querySelector(".nutsflicks-title");
+    getMovieButton.classList.remove("invisible");
+    // document.getElementById("registration-section").classList.remove("visible")
+    await showStartScreen()
+
+    if (!title) {
+        console.warn("Title element not found!");
+        return;
+    }
+
+    title.classList.remove('animate');
+    void title.offsetWidth; // force reflow
+    title.style.animationDirection = 'reverse';
+    title.classList.add('animate');
+    signUpButton.classList.remove("invisible");
+    const response = await fetch("/current_game");
+    const data = await response.json();
+    if(data){
+
+        const response1 = await fetch(`/load_game/${data}`);
+        const game = await response1.json();
+
+        await fetch(`/end_game/${game.session_id}`, { method: "POST" })
+
+    };
+
+});
+
+
+
+
 
 usernameInput.addEventListener('input', async function (e) {
     validateUsername(e.target.value);
@@ -154,7 +195,7 @@ registrationForm.addEventListener("submit", async function (event) {
 
     // You can convert this to a plain JavaScript object for easier use
     const dataObject = Object.fromEntries(formData.entries());
-    console.log(dataObject);
+    console.log(formData);
 
 
     // const constraint = /^[a-zA-Z0-9_]{4,15}$/;
@@ -173,12 +214,10 @@ registrationForm.addEventListener("submit", async function (event) {
     });    
     const data = await response.json();
 
-    console.log("DATAL",response);
     if (!response.ok) {
         console.log("DETAIL",data.detail);
     };
 
-    console.log(dataObject.username);
 
     const invalidReasons = data.detail.split(' ');
     for (const reason of invalidReasons){
@@ -225,6 +264,61 @@ registrationForm.addEventListener("submit", async function (event) {
 
 });
 
+
+
+loginForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    if (document.getElementById('errorText')){
+    document.getElementById('errorText').remove();};
+
+    const usernameField = document.querySelector(".username-input");
+    const passwordField = document.querySelector(".password-input"); 
+
+    usernameField.classList.remove('animate-wrong');
+    passwordField.classList.remove('animate-wrong');
+
+    void usernameField.offsetWidth;
+    void passwordField.offsetWidth;
+    const formData = new FormData(event.target);
+
+    const dataObject = Object.fromEntries(formData.entries());
+
+    // const username= dataObject.username;
+    // const email = dataObject.email;
+    // const password=dataObject.password;
+
+    try{
+
+        console.log(formData)
+
+
+        let allowUserIn = true
+        const errorText = document.createElement('p');
+        errorText.id="errorText";
+        const response = await fetch("/login", {
+            method: "POST",
+            body: formData,
+        });   
+        console.log(response);
+
+        const data = await response.json();
+        // const data = await response.json();
+        // const loginSuccess = await data.result;
+        console.log(data);
+
+    // document.querySelector(".login-button").before(errorText);
+    } catch (error) {
+        console.error( error);
+        return null;
+    }
+});
+
+
+
+
+
 window.addEventListener("DOMContentLoaded", async () => {
     const response = await fetch("/current_game");
     const data = await response.json();
@@ -232,8 +326,6 @@ window.addEventListener("DOMContentLoaded", async () => {
     const response1 = await fetch(`/load_game/${data}`);
 
     const game = await response1.json();
-    //console.log("IS THERE STILL DATA?",data,game)
-    //console.log("DATA:",data,game)
 
     if (data===null){
         showStartScreen();
@@ -280,14 +372,31 @@ getMovieButton.addEventListener("click", async () => {
 });
 
 
-loginButton.addEventListener("click", async () => {
+signUpButton.addEventListener("click", async () => {
     setUpRegistrationHtml();
         const title= document.querySelector(".nutsflicks-title");
     title.classList.remove('animate');
     void title.offsetWidth; // force reflow
     title.style.animationDirection = 'normal';
     title.classList.add('animate');
+    signUpButton.classList.add("invisible");
+
 });
+
+
+
+signInButton.addEventListener("click", async () => {
+    setInLoginPage();
+        const title= document.querySelector(".nutsflicks-title");
+    title.classList.remove('animate');
+    void title.offsetWidth; // force reflow
+    title.style.animationDirection = 'normal';
+    title.classList.add('animate');
+    signInButton.classList.add("invisible");
+
+});
+
+
 
 
 
@@ -353,25 +462,42 @@ async function showStartScreen() {
 
 }
 function hideAllPages(){
+
     document.querySelectorAll(".page").forEach(el => {
         el.classList.remove("visible");
+        el.classList.add("invisible")
     });
 }
 
 
 function setUpStartScreenHtml(){
     hideAllPages();
+
+    homeIconButton.classList.add("invisible")
     document.getElementById("start-page").classList.add("visible");
 }
 
 function setUpRegistrationHtml(){
     hideAllPages();
+    homeIconButton.classList.remove("invisible")
     document.getElementById("registration-section").classList.add("visible");
 }
+
+
+
+function setInLoginPage(){
+    hideAllPages();
+    homeIconButton.classList.remove("invisible")
+    document.getElementById("login-section").classList.add("visible");
+}
+
+
 
 function setUpWinningScreenHtml(){
 
     hideAllPages();
+    homeIconButton.classList.remove("invisible")
+
     document.getElementById('animated-warn-txt').textContent="";
     document.getElementById('animated-warn-txt').classList.remove("visible");
     document.getElementById("game-page").style.paddingTop="15px"
@@ -383,12 +509,19 @@ function setUpWinningScreenHtml(){
     document.getElementById("end-page").classList.add("visible");
 }
 
+
+
+
+
+
 async function setUpLoadGameScreen(movie_id,poster_url){
     try{
         if (imageCache[movie_id]) {
             return imageCache[movie_id];
         }
         hideAllPages();
+        homeIconButton.classList.remove("invisible")
+
         const loadingPage = document.getElementById('loading-page');
         loadingPage.classList.add('visible');
         const actorImages = await selectActorImages(movie_id);

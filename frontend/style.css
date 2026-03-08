@@ -12,6 +12,8 @@
   flex-direction: column;
   min-height: 100vh;
 }
+
+
 .page.visible {
   display: flex;
   opacity: 1;
@@ -405,14 +407,59 @@ body.animate {
 
 
 header{
-    position:relative; /* so they are above the gradients */
+    position:relative; 
     display: flex;
     flex-direction: row;
+        display: flex;
     justify-content: center;
     padding-top: 30px;
     z-index: 5;    
 
 }
+/* header div{
+
+    align-items: center;
+    background-color: #ffffff;
+    width: 100%
+} */
+
+#home-icon-button{
+  position: absolute;
+  left:0;
+  margin-left: 170px;
+  margin-top: 45px;
+  height:40px;
+  width:auto;
+  z-index: 5;
+  filter: drop-shadow(3px 4px #000000) ;
+  
+}
+
+/* .page.invisible{
+
+} */
+
+/* .home-icon-button:hover{
+  transform-origin: center; 
+
+  animation: homeIconAnimate 0.5s;
+}
+
+@keyframes homeIconAnimate{
+
+  0%{
+    transform: scale(1);
+
+  }
+  50%{
+    transform: scale(2);
+  }
+  100%{
+    transform: scale(1);
+
+  }
+
+} */
 .nutsflicks-title {
     font-size: 100px;
     color: white;
@@ -493,6 +540,8 @@ header{
   z-index: 1;
 
 }
+
+
 .buttons.invisible{
   visibility: hidden;
 
@@ -1003,15 +1052,124 @@ header{
   }
 }
 
-
-
-.registration-section{
-  display: flex;
+#login-section{
+  /* display: none; */
   position: relative;
   justify-content: center;
   align-items: center;
   z-index: 2;
 }
+
+
+
+.login-section h2{
+  color: rgba(255, 255, 255, 0.623);
+  font-size: 50px;
+}
+
+.login-form{
+  font-family: "Special Elite", system-ui;
+  padding-top: 70px;
+  gap: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* justify-content: center; */
+  /* background-color: rgba(0, 0, 0, 0.341); */
+  background-color: transparent;
+  height:100vh;
+  width:1000px;
+  border-radius: 20px;
+  /* box-shadow: 10px 0px 30px rgba(0, 0, 0, 0.513); */
+
+  /* width: 100px; */
+
+}
+.login-input{
+    all: unset;
+    width: 500px;
+    height:80px;
+    border-radius: 10px;
+    border-width: 10px;
+    font-size: 25px;
+    /* background-color: rgba(255, 255, 255, 0.545); */
+    text-align: left;
+    padding-left: 30px;
+    /* color: rgb(255, 255, 255); */
+    z-index: 2;
+    box-shadow: 5px 0px 5px rgba(0, 0, 0, 0.513);
+    color:rgba(255, 255, 255, 0.854);
+  /* text-shadow: 4px 3px #000000b8; */
+    background-color: rgba(13, 1, 29, 0.359);
+
+
+}
+
+
+.login-input::placeholder { /* Standard syntax */
+    color: rgba(255, 255, 255, 0.771);
+    transition: opacity 0.5s ease;
+
+
+}
+
+.login-input:hover{
+
+  transition: box-shadow 0.3s ease-in,color 0.3s ease-in,text-shadow 0.3s ease-in,background-color 0.5s ease-in;
+    background-color: transparent;
+
+    box-shadow: 10px 0px 30px rgba(0, 0, 0, 0.513);
+  box-shadow: none;
+
+}
+
+.login-input:active{
+  color:rgb(255, 255, 255);
+  transition:background-color 0.1s ease-in;
+  background-color: rgba(0, 0, 0, 0.195);
+  text-shadow: none;
+
+}
+
+.login-input:focus{
+  color:rgb(255, 255, 255);
+  transition:background-color 0.5s ease-in;
+  background-color: rgba(0, 0, 0, 0.512);
+  text-shadow: none;
+
+}
+
+.login-input:focus::placeholder {
+    transition: opacity 0.2s ease-out;
+    opacity: 0;
+}
+
+.login-button{
+  margin-top: 15px;
+  font-size: 30px;
+  height: 70px;
+  width: 200px;
+}
+
+/*--------------------------------------------------------------------*/
+
+
+
+
+
+
+
+
+#registration-section{
+  /* display: none; */
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+
+
 .registration-section h2{
   color: rgba(255, 255, 255, 0.623);
   font-size: 50px;
